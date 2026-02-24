@@ -1,88 +1,509 @@
+/* Declaración de variabls para utilizar colores que se repiten*/
+:root {
+    /* Colores Base */
+    --color-blanco: #ffffff;
+    --color-primario: #777777; /* Tu gris recurrente */
+    --color-oscuro: #333333;   /* Footer y botones */
+    --color-texto-nav: #444444; /* Links navbar y footer */
+    --color-texto-input: #555555; /* Texto inputs y hover botones */
+    --color-placeholder: #999999;
+    --color-borde-input: #cccccc;
+    
+    /* Colores de Interacción */
+    --color-hover: #222222;
+    --color-error: #ff6b6b;
+    --color-link-hover: rgb(248, 150, 29);
+    
+    /* Colores Decorativos */
+    --color-gradiente-inicio: #ece4b4;
+}
+/* Reseteo de estilo. Hacer siempre */
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif; /* No es parte del reseteo, pero defino grupo de fuentes*/
 }
-
+/* Aplica en todo el html un movimiento suave al scrollear, util cuando se clickea en el navbar*/
+html {
+    scroll-behavior: smooth;
+}
+/* Le aplica a la etiqueta body la direccion de flex y color de fondo de toda la pagina*/
 body {
     display: flex;
     flex-direction: column;
-    background-color: #ffffff;
+    background-color: var(--color-blanco);
 }
-
+/********************** 
+HEADER 
+**********************/
+/* Header Contenedor */
 .headerContainer{
     display: flex;
     position: relative;
     width: 100%;
-    height: 700px;
+    height: 100vh;
+    overflow: hidden;
+    
+}
+/* Header Contenedor Imagen */
+.headerBackground{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/imageHeader.jpg');
+    object-fit: cover;
+    display: block;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    z-index:0;
+}
+/* HEADER CONTENEDOR MARCO*/
+.headerFrame{
+    position:absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 -5px 20px rgba(0,0,0,0.3));
+}
+.headerFrame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+    z-index: 1;
 }
 /*Header Textos*/
 .headerText{
-    position: absolute;
-    top: 50%;
+    position: fixed;
+    width: fit-content;
+    top: 37.5vh;
     left: 50%;
-    transform: translate (-50%, -50%);
+    transform: translate(-50%, -50%);
     text-align: center;
+    color: var(--color-blanco);
+    z-index: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
-/* Titulo header */
-h1{
-    
-    color: white;
-    margin: 0;
-    padding: 10px;
+/* Header Logo */
+.headerText img{
+    width: 30vw; 
+    max-width: 90vw; 
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
 }
 /* Subtitulo Header */
 .headerContainer p{
     font-size: 16px;
+    text-align: justify;
+    text-align-last: justify;
+    width: 100%;
+    text-justify: inter-character;
+}
+
+/********************** 
+BARRA NAVEGACION
+**********************/
+/* BASE NAV */
+#navbar{
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: transform 1s ease-in-out;
+    transform: translateY(-200%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+
+}
+#navbar ul{
+    display: flex;
+    list-style: none;
+    gap: 100px;
+    align-items: center;
+}
+#navbar ul li a{
+    text-decoration: none;
+    color: var(--color-texto-nav);
+    font-weight: lighter;
+    font-size: 0.8em;
+    transition: text-shadow 1s ease, color 1s ease;
+}
+#navbar ul li a:hover{
+    color: var(--color-hover); /* Oscurecemos un poco el color */
+    text-shadow: 0 0 1px var(--color-hover), 0 0 1px var(--color-hover); /* Simulamos negrita con sombra suave */
+}
+#navbar img{
+    height: 35px;
+    width: auto;
+    transition: transform 0.5s ease;
+}
+#navbar img:hover{
+    transform: scale(1.1); /* Aumenta un 10% su tamaño */
+}
+
+#navbar.mostrar{
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+/********************** 
+SECCIONES
+SECCION 1
+**********************/
+/* */
+/* Clase base estructural para todas las secciones */
+.section-base {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
 }
 
 /* Contenedor Seccion 1 */
-.section1{
-    display: flex;
-    width: 100%;
-    margin: 0 auto;
+.hero{
+    background: linear-gradient(var(--color-gradiente-inicio), var(--color-blanco));
     padding: 60px 40px;
-    align-items: center;
     gap: 50px;
-}
-
-/* Contenedor imagen seccion1 */
-.section1-image{
-    flex: 1;
-}
-/* Imagen Seccion 1 */
-.section1-image img{
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    filter: drop-shadow(0px 8px 10px rgba(0,0,0,0.5));
-    
+    height: 100vh;
 }
 /* Textos Seccion 1 */
-.section1-text{
+.hero h3{
     flex: 1;
+    font-size: 3em;
+    font-weight: lighter;
     text-align: center;
-}
-/* Titulo Seccion 1 */
-.section1-text h2 {
-    color: #555555;
-    font-size: 2rem;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-/* Parrafo Seccion 1*/
-.section1-text p{
-    color: #777777;
-    font-size: 1rem;
-    margin-bottom: 15px;
+    color: var(--color-primario);
+    opacity: 0;
 }
 
+/********************** 
+SECCION 2
+**********************/
+.intro{
+    background-color: var(--color-blanco);
+    flex-direction: column;
+    padding: 100px 40px;
+    gap: 50px;
+}
+/* SECCION 2 TEXTOS */
+.intro-text{
+    text-align: center;
+    color: var(--color-primario);
+    width: 50vw;
+    opacity: 0;
+    transform: translateX(-100px); /* Empieza desplazado a la izquierda */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+/* SECCION 2 TITULO */
+.intro-text h2{
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+/* SECCION 2 IMAGEN*/
+.intro-image{
+    width:30vh;
+    opacity: 0;
+    transform: translateX(-100px); /* Empieza desplazado a la izquierda */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.intro-image img{
+    width:100%;
+}
+
+/********************** 
+SECCION 3
+**********************/
+/* SECCION 3 CONTENEDOR*/
+.manifesto{
+    height:100vh;
+    background-color: var(--color-blanco);
+    padding: 60px 40px; /* Corregido el cierre del comentario */
+    gap: 50px;
+    overflow: hidden; /* Importante para que las manos no generen scroll horizontal */
+}
+/* SECCION 3 TEXTOS*/
+.manifesto p{
+    flex: 1;
+    font-size: 3em;
+    font-weight: lighter;
+    font-style: italic;
+    text-align: center;
+    color: var(--color-primario);
+    z-index: 10;
+    -webkit-text-stroke: 5px white;
+    paint-order: stroke fill;
+}
+.manifesto-manoIzq{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/manoIzq.png');
+    object-fit: cover;
+    display: block;
+    background-size: cover;
+    background-position: center;
+    z-index:10;
+}
+.manifesto-manoDer{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/manoDer.png');
+    object-fit: cover;
+    display: block;
+    background-size: cover;
+    background-position: center;
+    z-index:10;
+}
+/********************** 
+SECCION 4
+**********************/
+/* SECCION 4 CONTENEDOR*/
+.about{
+    background: linear-gradient(var(--color-blanco), var(--color-primario));
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 100px 40px;
+    gap: 50px;
+}
+/* SECCION 4 TEXTOS */
+.about-text{
+    color: var(--color-primario);
+    width:50vw;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(100px); /* Empieza desplazado a la derecha */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.about-image {
+    opacity: 0;
+    transform: translateX(100px); /* Empieza desplazado a la derecha */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.about-image img{
+    scale: 1.3;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.about-text h3{
+    padding-bottom: 10px;
+    font-size: 2.5em;
+}
+/********************** 
+SECCION 5
+**********************/
+.headerContainer{
+    
+
+}
+
+.contact{
+    min-height: 100vh;
+    background-color: var(--color-primario);
+    justify-content: center;
+}
+.contact-form-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+.section5-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--color-blanco);
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-radius: 30px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    transition-delay: 0.4s; /* Aparece último */
+}
+.contact-form-container h2 {
+    text-align: center;
+    color: var(--color-blanco);
+    font-weight:bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    /* Sin delay, aparece primero */
+}
+.section5-description {
+    text-align: center;
+    color: var(--color-blanco);
+    margin-bottom: 20px;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    transition-delay: 0.2s; /* Aparece segundo */
+}
+.section5-form input, .section5-form select, .section5-form textarea {
+    padding: 10px 0;
+    border: none;
+    border-bottom: 1px solid var(--color-borde-input);
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+    color: var(--color-texto-input);
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif; /* Asegurar fuente en textarea */
+    resize: vertical; /* Permitir redimensionar solo verticalmente */
+}
+/* Ocultar flechas (spinners) en input number */
+.section5-form input[type=number]::-webkit-inner-spin-button, 
+.section5-form input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+.section5-form input[type=number] {
+  -moz-appearance: textfield;
+}
+.section5-form input::placeholder,
+.section5-form textarea::placeholder {
+    color: var(--color-placeholder);
+    font-style: italic;
+}
+/* Estilo para simular placeholder en select (cuando no se ha elegido opción) */
+.section5-form select:invalid {
+    color: var(--color-placeholder);
+    font-style: italic;
+}
+/* Asegurar que las opciones dentro del select se vean normales (no cursiva) */
+.section5-form select option {
+    color: var(--color-texto-input);
+    font-style: normal;
+}
+/* Feedback visual inmediato: Borde rojo si el dato es inválido y ya se escribió algo */
+.section5-form input:not(:placeholder-shown):invalid,
+.section5-form textarea:not(:placeholder-shown):invalid {
+    border-bottom: 1px solid var(--color-error);
+}
+.input-wrapper {
+    width: 100%;
+}
+.error-message {
+    color: var(--color-error);
+    font-size: 0.75em;
+    margin-top: 5px;
+    display: block;
+}
+.section5-form button {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--color-oscuro);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: background-color 0.3s;
+    border-radius: 20px;
+}
+.section5-form button:hover {
+    background-color: var(--color-texto-input);
+}
+.mensaje-exito {
+    display: none;
+    color: var(--color-primario);
+    margin-top: 15px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/********************** 
+FOOTER
+**********************/
+.main-footer{
+    display:flex;
+    width: 100%;
+    background-color: var(--color-oscuro);
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    position:relative;
+    z-index: 10;
+}
+
+.main-footer-text{
+    text-align: center;
+    color: var(--color-primario);
+    font-size: 0.8rem;
+}
+
+.main-footer-text a{
+    text-decoration: none;
+    color: var(--color-texto-nav);
+}
+
+.URL-agencia {
+    font-weight: bold;
+    transition: color 0.5s ease;
+}
+
+.URL-agencia:hover{
+    color: var(--color-link-hover);
+}
+
+/********************** 
+MEDIA QUERIES
+**********************/
 @media (max-width: 768px){
-    body 
+    .section1{
         flex-direction: column;
-        text-align: center;
-        padding: 30px 20px;
+        padding: 40px 20px;
     }
+
+    .section1-image{
+        width: 100%;
+    }
+
+}
+
+/* CLASES DE ANIMACIÓN (Deben ir al final para sobrescribir) */
+.visible-left {
+    opacity: 1;
+    transform: translateX(0);
+}
+.visible-right {
+    opacity: 1;
+    transform: translateX(0);
+}
+.visible-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Corrección de especificidad para el título de la sección 5 */
+.contact-form-container h2.visible-up {
+    opacity: 1;
+    transform: translateY(0);
 }
