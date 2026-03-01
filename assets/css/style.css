@@ -2,7 +2,7 @@
 :root {
     /* Colores Base */
     --color-blanco: #ffffff;
-    --color-primario: #777777; /* Tu gris recurrente */
+    --color-primario: #777777; /* Gris principal */
     --color-oscuro: #333333;   /* Footer y botones */
     --color-texto-nav: #444444; /* Links navbar y footer */
     --color-texto-input: #555555; /* Texto inputs y hover botones */
@@ -173,7 +173,6 @@ SECCION 1
     display: flex;
     align-items: center;
 }
-
 /* Contenedor Seccion 1 */
 .hero{
     background: linear-gradient(var(--color-gradiente-inicio), var(--color-blanco));

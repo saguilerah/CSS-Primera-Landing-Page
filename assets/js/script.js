@@ -23,8 +23,10 @@ document.addEventListener("DOMContentLoaded", function() {
         // Condicional simple: Si bajamos más del 75% del header...
         if (window.scrollY > (alturaHeader * 0.75)) {
             nav.classList.add('mostrar'); // Agregamos clase CSS (manipulación de estilos)
+            nav.classList.add('mostrar');
         } else {
             nav.classList.remove('mostrar'); // Quitamos clase CSS
+            nav.classList.remove('mostrar');
         }
 
         // --- LÓGICA OPACIDAD SECCIÓN 1 (Scroll-Linked) ---
@@ -79,12 +81,14 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (entry.boundingClientRect.top > 0) {
                     elementosSection2.forEach(function(el) {
                         el.classList.remove('visible-left'); // Quitamos la clase para reiniciar el efecto
+                        el.classList.remove('visible-left');
                     });
                 }
                 // Si sale por arriba (top < 0), NO quitamos la clase. Al subir, el contenido ya estará visible.
             }
         });
     }, { threshold: 0.2 }); // Se activa cuando el 20% del elemento es visible
+    }, { threshold: 0.2 });
 
     // 4. Activamos la vigilancia
     observerSection2.observe(section2);
@@ -101,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     el.classList.add('visible-right');
                 });
             } else if (entry.boundingClientRect.top > 0) { // Reset solo si scrolleamos hacia arriba
+            } else if (entry.boundingClientRect.top > 0) {
                 elementosSection4.forEach(function(el) {
                     el.classList.remove('visible-right');
                 });
@@ -122,6 +127,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     el.classList.add('visible-up');
                 });
             } else if (entry.boundingClientRect.top > 0) { // Reset
+            } else if (entry.boundingClientRect.top > 0) {
                 elementosSection5.forEach(function(el) {
                     el.classList.remove('visible-up');
                 });
